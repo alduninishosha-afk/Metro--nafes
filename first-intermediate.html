@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مترو نافس | الصف الأول المتوسط</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f8;--card:#fff;--ink:#1b2a4a;--muted:#7b8499;--line:#dde2ee;--soft:#eaeef8;--gold:#b9a26f;--cream:#faf7ef;--navy:#1b2a4a;--navy2:#2a4068;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#19233a;--ink:#e8ecf7;--muted:#9aa5bf;--line:#2b3753;--soft:#222f4b;--cream:#242a3a;--navy:#e8ecf7;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#19233a;--ink:#e8ecf7;--muted:#9aa5bf;--line:#2b3753;--soft:#222f4b;--cream:#242a3a;--navy:#e8ecf7;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.8;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#16213e;z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(135deg,#16213e,#27406a);color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 18px rgba(10,20,50,.25)}
+header h1{margin:0;font-size:30px;line-height:1.3;font-weight:700}
+header small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.ctl{display:flex;align-items:center;gap:8px}
+.stu{display:flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.av{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:18px}
+.mb{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:12px;font-size:20px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:min(280px,82vw);background:var(--card);z-index:40;padding:calc(20px + env(safe-area-inset-top,0px)) 14px 20px;transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:-8px 0 30px rgba(0,0,0,.25);overflow-y:auto}
+#menu.on{transform:none;visibility:visible}
+html,body{overflow-x:hidden}
+#menu button{display:block;width:100%;text-align:start;font:inherit;background:none;border:0;color:var(--ink);padding:11px 12px;border-radius:12px;cursor:pointer}
+#menu button[aria-current="true"]{background:var(--soft);font-weight:700}
+#shade{position:fixed;inset:0;background:rgba(10,15,30,.45);z-index:35;display:none}
+#shade.on{display:block}
+main{max-width:720px;margin:auto;padding:20px 16px 20px}
+.view{display:none}.view.on{display:block}
+h2{font-size:26px;margin:26px 0 4px;line-height:1.4}
+h3{font-size:22px;margin:0 0 8px}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px;border-top:6px solid #44587f}
+.hero{background:linear-gradient(160deg,#16213e,#2d4570);color:#fff;border-radius:28px;padding:22px 18px;text-align:center;margin-top:6px}
+.hero h2{margin:0 0 4px;text-align:start}
+.hero p.l{text-align:start;opacity:.9}
+.hero svg{width:100%;max-width:420px;height:auto;margin-top:6px}
+.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.chips span{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px;border-top:5px solid #5d7096;min-height:128px}
+.stat.g{background:var(--cream);border-top-color:var(--gold)}
+.stat span{color:var(--muted);font-size:14.5px}
+.stat b{display:block;font-size:34px;line-height:1.5;margin-top:10px}
+.stat b small{font-size:18px;color:var(--muted);font-weight:500}
+.ic{width:70px;height:70px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:32px;margin-bottom:16px}
+.tc.sci{background:linear-gradient(180deg,var(--cream),var(--card));border-top-color:var(--gold)}
+.tc.sci .ic{background:#f1ecdd}
+.cnt{color:#44587f;font-weight:600;font-size:15px;margin:10px 0 14px}
+.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:600;background:var(--soft);color:var(--navy);border:0;border-radius:14px;padding:16px;cursor:pointer}
+.tc.sci .go{background:#f1ecdd;color:#7b6330}
+.map{position:relative;display:flex;justify-content:space-between;margin-top:14px;padding:26px 6px 14px}
+.map::before{content:"";position:absolute;top:50px;inset-inline:44px;height:8px;border-radius:8px;background:linear-gradient(90deg,#24385f,#5d7096,#8c86a8,#b9a26f)}
+.map div{position:relative;text-align:center;font-size:14px;width:20%}
+.map i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin:0 auto 10px;border:6px solid;background:var(--card);font-style:normal;font-weight:600;font-size:15px}
+.chip{display:inline-block;background:var(--soft);color:#44587f;border-radius:99px;padding:6px 18px;margin-bottom:18px}
+.step{border-inline-start:4px solid var(--gold);padding:6px 18px;margin:16px 0}
+.step b{display:block;font-size:18px}
+.lnk{font:inherit;font-size:20px;font-weight:600;color:var(--navy);background:none;border:0;padding:10px 4px;cursor:pointer}
+.bar{height:16px;background:var(--soft);border-radius:99px;overflow:hidden;margin:16px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 12px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 20px;background:#27406a;color:#fff;cursor:pointer;margin-inline-end:8px}
+.btn.alt{background:var(--soft);color:var(--navy)}
+.opt{display:block;width:100%;text-align:start;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;cursor:pointer}
+.opt.ok{background:#d9f2e4;border-color:#2f9a64;color:#0b3d24}
+.opt.no{background:#fbe1e1;border-color:#c25050;color:#5a1414}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--cream);border-inline-start:4px solid var(--gold)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:150px;margin:14px 0 4px}
+.bars div{flex:1;text-align:center;font-size:12px;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--gold);border-radius:8px 8px 0 0;min-height:4px}
+.badge{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--soft);margin:4px 0 4px 6px}
+.badge.on{background:var(--gold);color:#2e2410;font-weight:700}
+.t{display:flex;align-items:center;gap:12px;padding:8px 0}
+.t .av{width:40px;height:40px;background:#27406a;color:#fff;font-size:16px}
+.hid{display:none!important}
+textarea,select{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 12px}
+.qr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sm{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--navy);border-radius:8px;padding:4px 10px;margin-inline-start:6px;cursor:pointer}
+label{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<header>
+  <div><h1>مترو نافس</h1><small>المتوسطة الأولى لتحفيظ القرآن الكريم · الصف الأول المتوسط</small></div>
+  <div class="ctl">
+    <button class="stu" id="stu" aria-label="بطاقة الطالبة"><span class="av" id="av">ط</span><span>بطاقة الطالبة</span></button>
+    <button class="mb" id="mb" aria-label="القائمة">☰</button>
+  </div>
+</header>
+<div id="shade" class=""></div>
+<aside id="menu" aria-label="القائمة" class="">
+  <button data-v="parents">👨‍👩‍👧 بوابة أولياء الأمور</button>
+  <button data-v="card">🎫 اسم الطالبة وفصلها</button>
+  <button data-v="home">⌂ الرئيسية</button>
+  <button data-v="stations">◉ محطات التعلم</button>
+  <button data-v="challenge">⚡ محطة التحدي</button>
+  <button data-v="results">▥ نتائجي وقياس الأثر</button>
+  <button data-v="excellence">☆ محطة التميز</button>
+  <button data-v="analysis">📊 تحليل النتائج الشهرية</button>
+  <button data-v="schools">🏫 المشاركات والمدارس</button>
+  <button data-v="teachers">▧ مساحة المعلمات</button>
+  <button data-v="edit" id="mEdit" class="hid">✎ تعديل الأسئلة (للمعلمة)</button>
+</aside>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero">
+    <h2>أهلًا بكِ في مترو نافس 👋</h2>
+    <p class="l">رحلة تعلم صغيرة… تصنع أثرًا كبيرًا</p>
+    <svg viewBox="0 0 420 250" aria-hidden="true">
+      <g fill="none" stroke-width="12" stroke-linecap="round">
+        <path d="M40 190H120C170 190 170 120 205 105" stroke="#6ccdbb"></path>
+        <path d="M40 215H130C175 215 185 150 210 120" stroke="#f6cc64"></path>
+        <path d="M40 240H150C200 240 200 160 225 125" stroke="#a78bfa" transform="translate(0 -10)"></path>
+        <path d="M380 40H290C250 40 245 80 235 95" stroke="#6ccdbb"></path>
+        <path d="M380 65H285C255 65 250 95 238 105" stroke="#f6cc64"></path>
+        <path d="M380 90H280C258 90 252 105 242 112" stroke="#a78bfa"></path>
+      </g>
+      <g fill="#fff"><circle cx="75" cy="190" r="10"></circle><circle cx="95" cy="215" r="10"></circle><circle cx="110" cy="230" r="10"></circle><circle cx="335" cy="40" r="10"></circle><circle cx="325" cy="65" r="10"></circle><circle cx="318" cy="90" r="10"></circle></g>
+      <rect x="165" y="10" width="80" height="115" rx="26" fill="#e6eefb"></rect>
+      <rect x="177" y="22" width="56" height="42" rx="12" fill="#27467a"></rect>
+      <rect x="165" y="72" width="80" height="16" fill="#4f9ac8"></rect>
+      <circle cx="185" cy="104" r="7" fill="#f2c14e"></circle><circle cx="225" cy="104" r="7" fill="#f2c14e"></circle>
+    </svg>
+    <div class="chips"><span style="color:#6ccdbb">• لغتي</span><span style="color:#f6cc64">• الرياضيات</span><span style="color:#a78bfa">• العلوم</span></div>
+    <p style="margin:0">ثلاثة مسارات… وجهتنا التميز</p>
+  </div>
+  <div class="grid">
+    <div class="stat"><span>مسارات التعلم</span><b>٣ <small>مسارات</small></b></div>
+    <div class="stat g"><span>نقاط الإنجاز</span><b id="s-pts">0</b></div>
+    <div class="stat"><span>الرحلات المكتملة</span><b id="s-done">0</b></div>
+    <div class="stat"><span>متوسط نتائجك</span><b id="s-avg">0%</b></div>
+  </div>
+  <h2>اختاري مسار رحلتك</h2>
+  <p class="muted">كل إجابة فرصة جديدة للتعلّم والتقدم</p>
+  <div id="cards-home"></div>
+  <h2>خريطة مترو نافس</h2>
+  <div class="card" style="border-top-width:1px">
+    <div class="map">
+      <div><i style="border-color:#24385f">1</i>الانطلاق</div>
+      <div><i style="border-color:#5d7096">2</i>التعلم</div>
+      <div><i style="border-color:#8c86a8">3</i>التحدي</div>
+      <div><i style="border-color:#b9a26f">4</i>قياس الأثر</div>
+      <div><i style="border-color:#6b7a9c">5</i>التميز</div>
+    </div>
+  </div>
+  <div class="card">
+    <span class="chip">✦ رسالتنا</span>
+    <h3>نُنافس بثقة… ونصل بجدارة</h3>
+    <p class="muted">ابدئي بتدريب في المادة التي تختارينها، واقرئي تفسير كل إجابة، ثم اختبري تقدمك في محطة التحدي.</p>
+    <p class="muted" style="margin-top:12px">معًا نصنع الفرق، وبهذه المنصة، بإذن الله، نصنع التميز ونرتقي بمستوى طالباتنا نحو نتائج نفخر بها.</p>
+    <div class="step"><b>خطوة اليوم</b><span class="muted">أكملي رحلة واحدة، وسجّلي مهارة تريدين تحسينها.</span></div>
+    <button class="lnk" data-go="challenge">اختبري استعدادك ←</button>
+  </div>
+  <div class="card" style="border-top-width:1px">
+    <h3>تقدمك نحو التميز</h3>
+    <div class="bar"><i id="pbar" style="width: 0%;"></i></div>
+    <p class="muted" id="ptxt" style="margin:0">0 من ٣ رحلات للحصول على شارة المثابرة</p>
+  </div>
+</section>
+
+<section class="view" id="v-stations"><h2 style="margin-top:6px">محطات التعلم</h2><p class="muted">اختاري مسارك وابدئي الرحلة.</p><div id="cards-st"></div></section>
+
+<section class="view" id="v-challenge">
+  <h2 style="margin-top:6px">محطة التحدي ⚡</h2>
+  <div class="card"><p>ستة أسئلة منوعة من المسارات الثلاثة. أفضل نتيجة لكِ: <b id="chbest">0</b> من 6.</p><button class="btn" id="chgo">ابدئي التحدي</button></div>
+</section>
+
+<section class="view" id="v-quiz">
+  <p class="muted" id="qmeta" style="margin-top:6px"></p>
+  <div class="bar" style="margin-top:6px"><i id="qbar"></i></div>
+  <div class="card" id="qcard"></div>
+</section>
+
+<section class="view" id="v-results">
+  <h2 style="margin-top:6px">نتائجي وقياس الأثر</h2>
+  <div class="card" id="rbox"></div>
+  <div class="card" style="border-top-width:1px"><h3>متابعة المعلمة</h3><p class="muted">أرسلي نتيجتك لمعلمتك لتتابع تقدمك.</p><button class="btn" id="sendbtn">إرسال نتيجتي للمعلمة</button><div id="sendbox" style="margin-top:12px"></div></div>
+</section>
+
+<section class="view" id="v-excellence"><h2 style="margin-top:6px">محطة التميز ☆</h2><div class="card" id="bbox"></div></section>
+
+<section class="view" id="v-analysis">
+  <h2 style="margin-top:6px">تحليل النتائج الشهرية 📊</h2>
+  <div class="card"><p class="muted">متوسط نتائجك في كل شهر على هذا المتصفح.</p><div class="bars" id="mbars"></div></div>
+</section>
+
+<section class="view" id="v-schools">
+  <h2 style="margin-top:6px">المشاركات والمدارس 🏫</h2>
+  <div class="card"><h3>المتوسطة الأولى لتحفيظ القرآن الكريم</h3><p class="muted" style="margin:0">مدرسة مشاركة في تدريبات مترو نافس للاستعداد لنافس.</p></div>
+</section>
+
+<section class="view" id="v-teachers">
+  <h2 style="margin-top:6px">مساحة المعلمات ▧</h2>
+  <div class="card" id="tbox"></div>
+</section>
+
+<section class="view" id="v-parents">
+  <h2 style="margin-top:6px">بوابة أولياء الأمور 👨‍👩‍👧</h2>
+  <div class="card" id="pbox"></div>
+</section>
+
+<section class="view" id="v-edit"><h2 style="margin-top:6px">تعديل الأسئلة ✎</h2><p class="muted">هذه الصفحة تظهر لكِ فقط. عدّلي ثم اضغطي «نشر التعديلات للطالبات».</p><div id="ebox"></div></section>
+
+<section class="view" id="v-card">
+  <h2 style="margin-top:6px">اسم الطالبة وفصلها 🎫</h2>
+  <div class="card">
+    <label for="nm">اسم الطالبة</label><input id="nm" autocomplete="off">
+    <label for="cl">الفصل</label><input id="cl" autocomplete="off">
+    <button class="btn" id="save">حفظ</button><button class="btn alt" data-go="home">الرئيسية</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p style="margin:0">المتوسطة الأولى لتحفيظ القرآن الكريم</p>
+  <p style="margin:0">مديرة المدرسة: ريم العثيم · وكيلة الشؤون التعليمية: أحلام العتيبي</p>
+  <p style="margin:0">إعداد المعلمات: مريم البوعينين · عزيزة الغامدي · سارة الخالدي</p>
+  <p style="margin:0">تدريبات إثرائية غير رسمية للاستعداد لنافس · يُحفظ التقدم على هذا المتصفح</p>
+</footer>
+
+<script type="application/json" id="qdata">{"lang":[{"q":"الخبر في «السماءُ صافيةٌ»:","o":["صافيةٌ","السماءُ","لا يوجد"],"a":0,"e":"الخبر هو ما تتم به الفائدة مع المبتدأ."},{"q":"الجملة الاسمية تبدأ بـ:","o":["فعل","اسم","حرف"],"a":1,"e":"مثل: العلمُ نورٌ."},{"q":"جمع «ولد»:","o":["أولاد","ولدات","ولدون"],"a":0,"e":"جمع تكسير."},{"q":"مرادف «شجاع»:","o":["جبان","بخيل","جريء"],"a":2,"e":"الشجاع والجريء متقاربان في المعنى."},{"q":"تُكتب الألف اللينة في «مستشفى» على صورة:","o":["ألف","ياء","واو"],"a":1,"e":"لأن الاسم زاد على ثلاثة أحرف وأصلها ياء."},{"q":"فعل الأمر من «كتب»:","o":["كتب","يكتب","اكتب"],"a":2,"e":"فعل الأمر يطلب حدوث الفعل."},{"q":"مفرد «أقلام»:","o":["قلم","قالم","قلمة"],"a":0,"e":"أقلام جمع تكسير مفرده قلم."},{"q":"الفاعل في «حضرَ المعلمُ»:","o":["حضرَ","المعلمُ","لا يوجد"],"a":1,"e":"الفاعل من قام بالفعل وهو مرفوع."},{"q":"«العلمُ» في «العلمُ نافعٌ» يُعرب:","o":["خبرًا","فاعلًا","مبتدأ"],"a":2,"e":"المبتدأ اسم مرفوع تبدأ به الجملة الاسمية."},{"q":"الفعل الماضي مما يلي:","o":["ذهبَ","يذهبُ","اذهبْ"],"a":0,"e":"الماضي يدل على حدث انتهى."},{"q":"مثنى «كتاب»:","o":["كتابات","كتب","كتابان"],"a":2,"e":"المثنى بزيادة ألف ونون."},{"q":"حروف المضارعة هي:","o":["ب ت ث ج","أ ن ي ت","ق ك ل م"],"a":1,"e":"الفعل المضارع يبدأ بأحد هذه الحروف."},{"q":"تُكتب الهمزة في «أخذ» على:","o":["ألف","واو","ياء"],"a":0,"e":"همزة مفتوحة في أول الكلمة تُكتب على ألف."},{"q":"ضد «طويل»:","o":["عريض","قصير","كبير"],"a":1,"e":"الطويل ضده القصير."},{"q":"علامة إعراب المبتدأ المفرد:","o":["الفتحة","الكسرة","الضمة"],"a":2,"e":"المبتدأ مرفوع وعلامته الضمة."},{"q":"حرف الجر في «جلستُ في الحديقة»:","o":["جلستُ","في","الحديقة"],"a":1,"e":"«في» حرف جر يجرّ ما بعده."},{"q":"أي الأسماء التالية مؤنث؟","o":["خالد","فاطمة","محمد"],"a":1,"e":"فاطمة اسم يدل على مؤنث."}],"math":[{"q":"ناتج (−5) + 8:","o":["−3","3","13"],"a":1,"e":"نطرح 5 من 8 فيكون الناتج 3."},{"q":"ناتج (−4) × (−6):","o":["−24","10","24"],"a":2,"e":"ضرب عددين سالبين ناتجه موجب."},{"q":"القاسم المشترك الأكبر لـ 12 و18:","o":["6","3","9"],"a":0,"e":"أكبر عدد يقسم العددين هو 6."},{"q":"العدد الناقص في 3/5 = ؟/20:","o":["9","12","15"],"a":1,"e":"نضرب البسط والمقام في 4."},{"q":"العدد 0.5 يساوي الكسر:","o":["1/4","1/5","1/2"],"a":2,"e":"0.5 = 5/10 = 1/2."},{"q":"40% من 50 تساوي:","o":["20","25","10"],"a":0,"e":"0.4 × 50 = 20."},{"q":"قيمة 3س + 2 عندما س = 4:","o":["12","14","10"],"a":1,"e":"3 × 4 + 2 = 14."},{"q":"المضاعف المشترك الأصغر لـ 4 و6:","o":["24","10","12"],"a":2,"e":"أصغر عدد يقبل القسمة عليهما هو 12."},{"q":"مجموع قياسي زاويتين متتامتين:","o":["180°","90°","360°"],"a":1,"e":"الزاويتان المتتامتان مجموعهما 90°."},{"q":"محيط مستطيل طوله 8 وعرضه 3:","o":["22","24","11"],"a":0,"e":"المحيط = 2 × (8 + 3) = 22."},{"q":"ناتج 12 ÷ (−3):","o":["−4","4","−9"],"a":0,"e":"قسمة موجب على سالب ناتجها سالب."},{"q":"القيمة المطلقة للعدد −7 تساوي:","o":["−7","0","7"],"a":2,"e":"القيمة المطلقة هي بُعد العدد عن الصفر."},{"q":"ناتج 2/3 + 1/3:","o":["1","3/6","2/9"],"a":0,"e":"الكسران بمقام واحد: 3/3 = 1."},{"q":"ناتج 1/2 × 4/5:","o":["5/9","2/5","4/7"],"a":1,"e":"4/10 = 2/5."},{"q":"النسبة 6 : 9 في أبسط صورة:","o":["3 : 2","1 : 3","2 : 3"],"a":2,"e":"نقسم الطرفين على 3."},{"q":"مساحة مثلث قاعدته 6 وارتفاعه 4:","o":["12","24","10"],"a":0,"e":"المساحة = ½ × 6 × 4 = 12."},{"q":"حل المعادلة س + 7 = 15:","o":["س = 22","س = 8","س = 7"],"a":1,"e":"س = 15 − 7 = 8."},{"q":"المتوسط الحسابي للأعداد 2 و4 و6:","o":["4","6","3"],"a":0,"e":"(2 + 4 + 6) ÷ 3 = 4."},{"q":"قياس الزاوية المستقيمة:","o":["90°","360°","180°"],"a":2,"e":"الزاوية المستقيمة 180°."},{"q":"أي الأعداد التالية أولي؟","o":["9","7","15"],"a":1,"e":"العدد الأولي يقبل القسمة على 1 ونفسه فقط."}],"sci":[{"q":"وحدة البناء الأساسية في الكائن الحي:","o":["النسيج","العضو","الخلية"],"a":2,"e":"تتكون الكائنات الحية من خلايا."},{"q":"العضية المسؤولة عن إنتاج الطاقة في الخلية:","o":["الميتوكندريا","النواة","الجدار الخلوي"],"a":0,"e":"الميتوكندريا تُسمى بيت الطاقة."},{"q":"يوجد الجدار الخلوي في خلايا:","o":["الإنسان","النبات","الحيوان"],"a":1,"e":"الجدار الخلوي يدعم الخلية النباتية."},{"q":"وحدة قياس الكتلة في النظام الدولي:","o":["النيوتن","اللتر","الكيلوجرام"],"a":2,"e":"الكتلة تُقاس بالكيلوجرام."},{"q":"تحوّل الماء من سائل إلى غاز يسمى:","o":["تبخر","تكاثف","انصهار"],"a":0,"e":"التبخر تحوّل من سائل إلى غاز."},{"q":"الكائنات التي تصنع غذاءها بنفسها تسمى:","o":["مستهلكات","منتجات","محللات"],"a":1,"e":"مثل النباتات الخضراء."},{"q":"عدد كواكب المجموعة الشمسية:","o":["8","9","7"],"a":0,"e":"ثمانية كواكب."},{"q":"أداة قياس درجة الحرارة:","o":["البارومتر","المسطرة","الترمومتر"],"a":2,"e":"الترمومتر يقيس درجة الحرارة."},{"q":"الصخور الناتجة عن تبريد الصهارة:","o":["رسوبية","نارية","متحولة"],"a":1,"e":"تتكون من تجمّد الصهارة."},{"q":"تتكون الذرة من:","o":["بروتونات ونيوترونات وإلكترونات","خلايا فقط","جزيئات الماء فقط"],"a":0,"e":"هذه هي مكونات الذرة."},{"q":"العملية التي تصنع بها النباتات غذاءها:","o":["التنفس","البناء الضوئي","الهضم"],"a":1,"e":"تستخدم الضوء وثاني أكسيد الكربون والماء."},{"q":"الجزء المسؤول عن امتصاص الماء في النبات:","o":["الجذر","الورقة","الزهرة"],"a":0,"e":"الجذور تمتص الماء والأملاح."},{"q":"الحالة التي لها شكل وحجم ثابتان:","o":["السائلة","الغازية","الصلبة"],"a":2,"e":"المادة الصلبة تحتفظ بشكلها وحجمها."},{"q":"المادة التي تتكون من نوع واحد من الذرات:","o":["المخلوط","المحلول","العنصر"],"a":2,"e":"مثل الحديد والأكسجين."},{"q":"أقرب نجم إلى الأرض:","o":["الشمس","سيريوس","نجم الشمال"],"a":0,"e":"الشمس نجم قريب منا."},{"q":"ينتقل الصوت بسرعة أكبر في:","o":["الفراغ","المواد الصلبة","الغازات"],"a":1,"e":"لأن جسيماتها متقاربة، ولا ينتقل في الفراغ."},{"q":"العضو المسؤول عن التنفس:","o":["المعدة","الكلية","الرئتان"],"a":2,"e":"الرئتان تتبادلان الأكسجين وثاني أكسيد الكربون."},{"q":"الحيوان الذي يتغذى على النباتات فقط:","o":["آكل أعشاب","آكل لحوم","آكل كل شيء"],"a":0,"e":"يسمى آكل أعشاب."},{"q":"السبب الرئيس للمد والجزر:","o":["الرياح","جاذبية القمر والشمس","الزلازل"],"a":1,"e":"الجاذبية تسحب مياه المحيطات."},{"q":"الخليط الذي يمكن فصله بالترشيح:","o":["الملح والماء","السكر والماء","الماء والرمل"],"a":2,"e":"الرمل لا يذوب فيبقى على ورقة الترشيح."}]}</script>
+<script>
+(function(){
+function P(s){var a=s.split("|");return{q:a[0],o:[a[1],a[2],a[3]],a:+a[4],e:a[5]}}
+var T=[
+{id:"lang",n:"محطة لغتي",sub:"الفهم القرائي والاستدلال",d:"اقرئي بوعي، استدلي بالنص، واكتشفي جمال اللغة.",ic:"ض",q:[
+"نوع الكلمة «يكتب»:|فعل ماضٍ|فعل أمر|فعل مضارع|2|يدل على حدث في الحاضر أو المستقبل.",
+"الخبر في «السماءُ صافيةٌ»:|صافيةٌ|السماءُ|لا يوجد|0|الخبر هو ما تتم به الفائدة مع المبتدأ.",
+"إعراب «الطالبَ» في «كرّمتِ المعلمةُ الطالبَ»:|فاعل مرفوع|مفعول به منصوب|مبتدأ مرفوع|1|وقع عليه فعل التكريم فهو مفعول به.",
+"كلمة تُكتب بتاء مربوطة:|بنت|وقت|مدرسة|2|التاء المربوطة في آخر الاسم المؤنث وتُنطق هاءً عند الوقف.",
+"الجملة الاسمية تبدأ بـ:|فعل|اسم|حرف|1|مثل: العلمُ نورٌ.",
+"جمع «ولد»:|أولاد|ولدات|ولدون|0|جمع تكسير.",
+"مرادف «شجاع»:|جبان|بخيل|جريء|2|الشجاع والجريء متقاربان في المعنى.",
+"تُكتب الألف اللينة في «مستشفى» على صورة:|ألف|ياء|واو|1|لأن الاسم زاد على ثلاثة أحرف وأصلها ياء.",
+"فعل الأمر من «كتب»:|كتب|يكتب|اكتب|2|فعل الأمر يطلب حدوث الفعل.",
+"مفرد «أقلام»:|قلم|قالم|قلمة|0|أقلام جمع تكسير مفرده قلم.",
+"الفاعل في «حضرَ المعلمُ»:|حضرَ|المعلمُ|لا يوجد|1|الفاعل من قام بالفعل وهو مرفوع.",
+"«العلمُ» في «العلمُ نافعٌ» يُعرب:|خبرًا|فاعلًا|مبتدأ|2|المبتدأ اسم مرفوع تبدأ به الجملة الاسمية.",
+"الفعل الماضي مما يلي:|ذهبَ|يذهبُ|اذهبْ|0|الماضي يدل على حدث انتهى.",
+"مثنى «كتاب»:|كتابات|كتب|كتابان|2|المثنى بزيادة ألف ونون.",
+"حروف المضارعة هي:|ب ت ث ج|أ ن ي ت|ق ك ل م|1|الفعل المضارع يبدأ بأحد هذه الحروف.",
+"تُكتب الهمزة في «أخذ» على:|ألف|واو|ياء|0|همزة مفتوحة في أول الكلمة تُكتب على ألف.",
+"ضد «طويل»:|عريض|قصير|كبير|1|الطويل ضده القصير.",
+"علامة إعراب المبتدأ المفرد:|الفتحة|الكسرة|الضمة|2|المبتدأ مرفوع وعلامته الضمة.",
+"حرف الجر في «جلستُ في الحديقة»:|جلستُ|في|الحديقة|1|«في» حرف جر يجرّ ما بعده.",
+"أي الأسماء التالية مؤنث؟|خالد|فاطمة|محمد|1|فاطمة اسم يدل على مؤنث."
+]},
+{id:"math",n:"محطة الرياضيات",sub:"الأعداد والجبر والهندسة",d:"حلّلي المعطيات، اختاري استراتيجيتك، وصلي إلى الحل.",ic:"Σ",q:[
+"ناتج (−5) + 8:|−3|3|13|1|نطرح 5 من 8 فيكون الناتج 3.",
+"ناتج (−4) × (−6):|−24|10|24|2|ضرب عددين سالبين ناتجه موجب.",
+"القاسم المشترك الأكبر لـ 12 و18:|6|3|9|0|أكبر عدد يقسم العددين هو 6.",
+"العدد الناقص في 3/5 = ؟/20:|9|12|15|1|نضرب البسط والمقام في 4.",
+"العدد 0.5 يساوي الكسر:|1/4|1/5|1/2|2|0.5 = 5/10 = 1/2.",
+"40% من 50 تساوي:|20|25|10|0|0.4 × 50 = 20.",
+"قيمة 3س + 2 عندما س = 4:|12|14|10|1|3 × 4 + 2 = 14.",
+"المضاعف المشترك الأصغر لـ 4 و6:|24|10|12|2|أصغر عدد يقبل القسمة عليهما هو 12.",
+"مجموع قياسي زاويتين متتامتين:|180°|90°|360°|1|الزاويتان المتتامتان مجموعهما 90°.",
+"محيط مستطيل طوله 8 وعرضه 3:|22|24|11|0|المحيط = 2 × (8 + 3) = 22.",
+"ناتج 12 ÷ (−3):|−4|4|−9|0|قسمة موجب على سالب ناتجها سالب.",
+"القيمة المطلقة للعدد −7 تساوي:|−7|0|7|2|القيمة المطلقة هي بُعد العدد عن الصفر.",
+"ناتج 2/3 + 1/3:|1|3/6|2/9|0|الكسران بمقام واحد: 3/3 = 1.",
+"ناتج 1/2 × 4/5:|5/9|2/5|4/7|1|4/10 = 2/5.",
+"النسبة 6 : 9 في أبسط صورة:|3 : 2|1 : 3|2 : 3|2|نقسم الطرفين على 3.",
+"مساحة مثلث قاعدته 6 وارتفاعه 4:|12|24|10|0|المساحة = ½ × 6 × 4 = 12.",
+"حل المعادلة س + 7 = 15:|س = 22|س = 8|س = 7|1|س = 15 − 7 = 8.",
+"المتوسط الحسابي للأعداد 2 و4 و6:|4|6|3|0|(2 + 4 + 6) ÷ 3 = 4.",
+"قياس الزاوية المستقيمة:|90°|360°|180°|2|الزاوية المستقيمة 180°.",
+"أي الأعداد التالية أولي؟|9|7|15|1|العدد الأولي يقبل القسمة على 1 ونفسه فقط."
+]},
+{id:"sci",n:"محطة العلوم",sub:"الاستقصاء والتفسير العلمي",d:"لاحظي الظواهر، اختبري الفرضيات، وفسّري الأدلة.",ic:"🧪",q:[
+"وحدة البناء الأساسية في الكائن الحي:|النسيج|العضو|الخلية|2|تتكون الكائنات الحية من خلايا.",
+"العضية المسؤولة عن إنتاج الطاقة في الخلية:|الميتوكندريا|النواة|الجدار الخلوي|0|الميتوكندريا تُسمى بيت الطاقة.",
+"يوجد الجدار الخلوي في خلايا:|الإنسان|النبات|الحيوان|1|الجدار الخلوي يدعم الخلية النباتية.",
+"وحدة قياس الكتلة في النظام الدولي:|النيوتن|اللتر|الكيلوجرام|2|الكتلة تُقاس بالكيلوجرام.",
+"تحوّل الماء من سائل إلى غاز يسمى:|تبخر|تكاثف|انصهار|0|التبخر تحوّل من سائل إلى غاز.",
+"الكائنات التي تصنع غذاءها بنفسها تسمى:|مستهلكات|منتجات|محللات|1|مثل النباتات الخضراء.",
+"عدد كواكب المجموعة الشمسية:|8|9|7|0|ثمانية كواكب.",
+"أداة قياس درجة الحرارة:|البارومتر|المسطرة|الترمومتر|2|الترمومتر يقيس درجة الحرارة.",
+"الصخور الناتجة عن تبريد الصهارة:|رسوبية|نارية|متحولة|1|تتكون من تجمّد الصهارة.",
+"تتكون الذرة من:|بروتونات ونيوترونات وإلكترونات|خلايا فقط|جزيئات الماء فقط|0|هذه هي مكونات الذرة.",
+"العملية التي تصنع بها النباتات غذاءها:|التنفس|البناء الضوئي|الهضم|1|تستخدم الضوء وثاني أكسيد الكربون والماء.",
+"الجزء المسؤول عن امتصاص الماء في النبات:|الجذر|الورقة|الزهرة|0|الجذور تمتص الماء والأملاح.",
+"الحالة التي لها شكل وحجم ثابتان:|السائلة|الغازية|الصلبة|2|المادة الصلبة تحتفظ بشكلها وحجمها.",
+"المادة التي تتكون من نوع واحد من الذرات:|المخلوط|المحلول|العنصر|2|مثل الحديد والأكسجين.",
+"أقرب نجم إلى الأرض:|الشمس|سيريوس|نجم الشمال|0|الشمس نجم قريب منا.",
+"ينتقل الصوت بسرعة أكبر في:|الفراغ|المواد الصلبة|الغازات|1|لأن جسيماتها متقاربة، ولا ينتقل في الفراغ.",
+"العضو المسؤول عن التنفس:|المعدة|الكلية|الرئتان|2|الرئتان تتبادلان الأكسجين وثاني أكسيد الكربون.",
+"الحيوان الذي يتغذى على النباتات فقط:|آكل أعشاب|آكل لحوم|آكل كل شيء|0|يسمى آكل أعشاب.",
+"السبب الرئيس للمد والجزر:|الرياح|جاذبية القمر والشمس|الزلازل|1|الجاذبية تسحب مياه المحيطات.",
+"الخليط الذي يمكن فصله بالترشيح:|الملح والماء|السكر والماء|الماء والرمل|2|الرمل لا يذوب فيبقى على ورقة الترشيح."
+]}
+];
+T.forEach(function(t){t.q=t.q.map(P)});
+try{var QD=JSON.parse($("qdata").textContent);if(QD)T.forEach(function(t){if(QD[t.id]&&QD[t.id].length)t.q=QD[t.id]})}catch(e){}
+var TEACHERS=["مريم البوعينين","عزيزة الغامدي","سارة الخالدي"];
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var VIEWS=["home","stations","challenge","quiz","results","excellence","analysis","schools","teachers","parents","card","edit"];
+var OWNER=false;
+var S={name:"",cls:"",tr:{},ch:0,pts:0,hist:[]},Q=null;
+function $(i){return document.getElementById(i)}
+function load(){try{var r=localStorage.getItem("metro-g1");if(r){var o=JSON.parse(r);if(o&&typeof o==="object")S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem("metro-g1",JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function doneN(){return T.filter(function(t){return S.tr[t.id]&&S.tr[t.id].done}).length}
+function avg(){var d=T.filter(function(t){return S.tr[t.id]&&S.tr[t.id].done});if(!d.length)return 0;return Math.round(d.reduce(function(s,t){return s+S.tr[t.id].best/t.q.length*100},0)/d.length)}
+
+function show(v){
+ if(VIEWS.indexOf(v)<0||(v==="quiz"&&!Q)||(v==="edit"&&!OWNER))v="home";
+ if(v==="edit")renderEd();
+ VIEWS.forEach(function(n){$("v-"+n).classList.toggle("on",n===v)});
+ document.querySelectorAll("#menu button").forEach(function(b){b.setAttribute("aria-current",b.dataset.v===v?"true":"false")});
+ try{if(location.hash!=="#"+v)location.hash=v}catch(e){}
+ closeMenu();window.scrollTo(0,0);
+}
+function openMenu(){$("menu").classList.add("on");$("shade").classList.add("on")}
+function closeMenu(){$("menu").classList.remove("on");$("shade").classList.remove("on")}
+
+function cards(){
+ return T.map(function(t){
+  return '<div class="card tc '+t.id+'" style="border-top-color:'+(t.id==="sci"?"":(t.id==="lang"?"#44587f":"#5d6b9a"))+'"><div class="ic">'+t.ic+'</div><h3>'+t.n+'</h3><p class="muted">'+t.sub+'</p><p class="muted">'+t.d+'</p><div class="cnt">'+t.q.length+' أسئلة تفاعلية</div><button class="go" data-t="'+t.id+'">ابدئي الرحلة ←</button></div>';
+ }).join("");
+}
+function bind(root){
+ root.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){start(b.dataset.t)}});
+}
+
+function start(id){
+ var list;
+ if(id==="mix"){list=[];T.forEach(function(t){list=list.concat(shuf(t.q).slice(0,2))});list=shuf(list)}
+ else list=T.filter(function(t){return t.id===id})[0].q;
+ Q={id:id,list:list,i:0,sc:0,ans:null};
+ renderQ();show("quiz");
+}
+function renderQ(){
+ var q=Q.list[Q.i],n=Q.list.length,name=Q.id==="mix"?"محطة التحدي":T.filter(function(t){return t.id===Q.id})[0].n;
+ $("qmeta").textContent=name+" · سؤال "+(Q.i+1)+" من "+n;
+ $("qbar").style.width=(Q.i/n*100)+"%";
+ var h="<h3>"+q.q+"</h3>";
+ q.o.forEach(function(o,j){
+  var c="opt";
+  if(Q.ans!==null){if(j===q.a)c+=" ok";else if(j===Q.ans)c+=" no"}
+  h+='<button class="'+c+'" data-o="'+j+'">'+o+"</button>";
+ });
+ if(Q.ans!==null){
+  h+='<div class="fb"><b>'+(Q.ans===q.a?"إجابة صحيحة 🌟":"الإجابة الصحيحة: "+q.o[q.a])+"</b><br><span class=\"muted\">"+q.e+'</span></div><div style="margin-top:14px"><button class="btn" id="nx">'+(Q.i+1<n?"السؤال التالي":"عرض النتيجة")+"</button></div>";
+ }
+ $("qcard").innerHTML=h;
+ $("qcard").querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){
+  if(Q.ans!==null)return;Q.ans=+b.dataset.o;if(Q.ans===q.a)Q.sc++;renderQ();
+ }});
+ if($("nx"))$("nx").onclick=function(){if(Q.i+1<n){Q.i++;Q.ans=null;renderQ()}else finish()};
+}
+function finish(){
+ var n=Q.list.length,pct=Math.round(Q.sc/n*100);
+ if(Q.id==="mix"){S.ch=Math.max(S.ch,Q.sc)}
+ else{var r=S.tr[Q.id]||{best:0};r.best=Math.max(r.best,Q.sc);r.done=true;S.tr[Q.id]=r}
+ S.pts+=Q.sc*10;S.hist.push({m:new Date().getMonth(),p:pct});save();renderAll();
+ $("qbar").style.width="100%";
+ $("qcard").innerHTML='<h3>أحسنتِ! 🎉</h3><p>نتيجتك: <b>'+Q.sc+"</b> من "+n+" ("+pct+'%)</p><p class="muted">حصلتِ على '+(Q.sc*10)+' نقطة إنجاز.</p><button class="btn" id="again">إعادة المحاولة</button><button class="btn alt" id="hm">الرئيسية</button>';
+ var id=Q.id;$("again").onclick=function(){start(id)};$("hm").onclick=function(){show("home")};
+}
+
+function renderAll(){
+ $("cards-home").innerHTML=cards();$("cards-st").innerHTML=cards();bind($("cards-home"));bind($("cards-st"));
+ $("s-pts").textContent=S.pts;$("s-done").textContent=doneN();$("s-avg").textContent=avg()+"%";
+ var d=doneN();$("pbar").style.width=Math.min(100,d/3*100)+"%";
+ $("ptxt").textContent=d+" من ٣ رحلات للحصول على شارة المثابرة";
+ $("chbest").textContent=S.ch;
+ $("av").textContent=S.name?S.name.charAt(0):"ط";
+ $("nm").value=S.name;$("cl").value=S.cls;
+ var who=S.name?"الطالبة: "+S.name+(S.cls?" · "+S.cls:""):"أضيفي اسمك وفصلك من بطاقة الطالبة.";
+ var rows=T.map(function(t){var r=S.tr[t.id];return "<tr><td>"+t.n+"</td><td>"+(r&&r.done?Math.round(r.best/t.q.length*100)+"%":"—")+"</td></tr>"}).join("");
+ var tbl='<table style="width:100%;border-collapse:collapse;margin-top:8px"><tbody>'+rows+"<tr><td>محطة التحدي</td><td>"+(S.ch?Math.round(S.ch/6*100)+"%":"—")+"</td></tr></tbody></table>";
+ $("rbox").innerHTML='<p class="muted">'+who+"</p><p>الرحلات المكتملة: <b>"+doneN()+"</b> · نقاط الإنجاز: <b>"+S.pts+"</b> · المتوسط: <b>"+avg()+"%</b></p>"+tbl;
+ $("pbox").innerHTML='<p class="muted">'+who+"</p><p>تتابع ابنتكم تقدمها في ثلاثة مسارات: لغتي والرياضيات والعلوم.</p><p>الرحلات المكتملة: <b>"+doneN()+"</b> من ٣ · متوسط النتائج: <b>"+avg()+"%</b></p>";
+ var B=[["بداية الرحلة",doneN()>=1],["شارة المثابرة",doneN()>=3],["بطلة التحدي",S.ch>=5],["١٠٠ نقطة إنجاز",S.pts>=100]];
+ $("bbox").innerHTML=B.map(function(b){return '<span class="badge'+(b[1]?" on":"")+'">'+(b[1]?"★ ":"☆ ")+b[0]+"</span>"}).join("");
+ var sums={},cn={};S.hist.forEach(function(h){sums[h.m]=(sums[h.m]||0)+h.p;cn[h.m]=(cn[h.m]||0)+1});
+ var cur=new Date().getMonth(),bh="";
+ for(var k=5;k>=0;k--){var m=(cur-k+12)%12,v=cn[m]?Math.round(sums[m]/cn[m]):0;bh+='<div><span>'+(v?v+"%":"")+'</span><i style="height:'+Math.max(v,3)+'%"></i>'+MONTHS[m]+"</div>"}
+ $("mbars").innerHTML=bh;
+}
+
+$("tbox").innerHTML=TEACHERS.map(function(t){return '<div class="t"><span class="av">'+t.charAt(0)+"</span><b>"+t+"</b></div>"}).join("");
+document.querySelectorAll("#menu button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+$("mb").onclick=openMenu;$("shade").onclick=closeMenu;$("stu").onclick=function(){show("card")};
+$("chgo").onclick=function(){start("mix")};
+$("save").onclick=function(){S.name=$("nm").value.trim();S.cls=$("cl").value.trim();save();renderAll();show("home")};
+window.addEventListener("hashchange",function(){show((location.hash||"").slice(1))});
+var ET=T[0].id,EI=-1;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function curT(){return T.filter(function(x){return x.id===ET})[0]}
+function sendText(){
+ var L=["نتيجتي في مترو نافس","الاسم: "+(S.name||"—"),"الفصل: "+(S.cls||"—")];
+ T.forEach(function(t){var r=S.tr[t.id];L.push(t.n+": "+(r&&r.done?r.best+" من "+t.q.length:"لم تُنجز"))});
+ L.push("التحدي: "+(S.ch?S.ch+" من 6":"لم يُنجز"));L.push("نقاط الإنجاز: "+S.pts);
+ return L.join("\n");
+}
+$("sendbtn").onclick=function(){
+ var tx=sendText();
+ $("sendbox").innerHTML='<textarea id="stx" rows="7" readonly></textarea><button class="btn" id="cp">نسخ</button><button class="btn alt" id="sh">مشاركة</button><a class="btn alt" id="wa" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">واتساب</a><p class="muted" id="smsg"></p>';
+ $("stx").value=tx;$("wa").href="https://wa.me/?text="+encodeURIComponent(tx);
+ $("cp").onclick=function(){
+  var el=$("stx"),m=$("smsg");el.select();
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(function(){m.textContent="تم النسخ ✓ الصقيها في رسالة لمعلمتك."},function(){m.textContent="حدّدي النص وانسخيه يدويًا."});return}}catch(e){}
+  try{document.execCommand("copy");m.textContent="تم النسخ ✓ الصقيها في رسالة لمعلمتك."}catch(e){m.textContent="حدّدي النص وانسخيه يدويًا."}
+ };
+ $("sh").onclick=function(){var fb=function(){$("cp").onclick()};try{if(navigator.share){navigator.share({text:tx}).catch(function(e){if(!e||e.name!=="AbortError")fb()})}else fb()}catch(e){fb()}};
+};
+function renderEd(){
+ var t=curT(),h='<div class="card" style="border-top-width:1px"><label for="etr">المسار</label><select id="etr">'+T.map(function(x){return '<option value="'+x.id+'"'+(x.id===ET?" selected":"")+'>'+x.n+'</option>'}).join("")+'</select>';
+ t.q.forEach(function(q,i){h+='<div class="qr"><span>'+(i+1)+". "+esc(q.q)+'</span><span style="flex:none"><button class="sm" data-e="'+i+'">تعديل</button><button class="sm" data-d="'+i+'">حذف</button></span></div>'});
+ h+='</div>';
+ var q=EI>=0?t.q[EI]:{q:"",o:["","",""],a:0,e:""};
+ h+='<div class="card"><h3>'+(EI>=0?"تعديل السؤال "+(EI+1):"إضافة سؤال")+'</h3><label for="eq">نص السؤال</label><input id="eq" value="'+esc(q.q)+'">'
+ +[0,1,2].map(function(j){return '<label for="eo'+j+'">الخيار '+(j+1)+'</label><input id="eo'+j+'" value="'+esc(q.o[j])+'">'}).join("")
+ +'<label for="ea">الإجابة الصحيحة</label><select id="ea">'+[0,1,2].map(function(j){return '<option value="'+j+'"'+(q.a===j?" selected":"")+'>الخيار '+(j+1)+'</option>'}).join("")+'</select>'
+ +'<label for="ee">تفسير الإجابة</label><input id="ee" value="'+esc(q.e)+'">'
+ +'<button class="btn" id="eok">'+(EI>=0?"حفظ التعديل":"إضافة السؤال")+'</button>'+(EI>=0?'<button class="btn alt" id="ecx">إلغاء</button>':"")+'</div>'
+ +'<div class="card"><button class="btn" id="epub">نشر التعديلات للطالبات</button><p class="muted" id="emsg"></p></div>';
+ $("ebox").innerHTML=h;
+ $("etr").onchange=function(){ET=this.value;EI=-1;renderEd()};
+ $("ebox").querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){EI=+b.dataset.e;renderEd();window.scrollTo(0,document.body.scrollHeight)}});
+ $("ebox").querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){if(t.q.length<=1){$("emsg").textContent="يجب أن يبقى سؤال واحد على الأقل في المسار.";return}t.q.splice(+b.dataset.d,1);EI=-1;renderEd()}});
+ $("eok").onclick=function(){
+  var qq=$("eq").value.trim(),o=[0,1,2].map(function(j){return $("eo"+j).value.trim()});
+  if(!qq||o.some(function(x){return !x})){$("emsg").textContent="أكملي نص السؤال والخيارات الثلاثة.";return}
+  var obj={q:qq,o:o,a:+$("ea").value,e:$("ee").value.trim()};
+  if(EI>=0)t.q[EI]=obj;else t.q.push(obj);EI=-1;renderEd();
+ };
+ if($("ecx"))$("ecx").onclick=function(){EI=-1;renderEd()};
+ $("epub").onclick=pub;
+}
+async function pub(){
+ var m=$("emsg");
+ try{
+  var art=window.claude&&claude.use?await claude.use("artifact"):null;
+  if(!art){m.textContent="النشر غير متاح الآن. افتحي الصفحة من حسابك.";return}
+  m.textContent="جارٍ النشر…";
+  var qd={};T.forEach(function(t){qd[t.id]=t.q});
+  var c=document.documentElement.cloneNode(true);
+  var st=c.querySelector("#stamp");if(st)st.textContent="آخر تحديث للأسئلة: "+new Date().toLocaleDateString("ar",{day:"numeric",month:"long",hour:"numeric",minute:"numeric"});
+  c.querySelector("#qdata").textContent=JSON.stringify(qd).replace(/</g,"\\u003c");
+  ["cards-home","cards-st","rbox","pbox","bbox","mbars","tbox","qcard","ebox","sendbox"].forEach(function(id){var e=c.querySelector("#"+id);if(e)e.innerHTML=""});
+  c.querySelectorAll(".on").forEach(function(e){e.classList.remove("on")});
+  c.querySelectorAll("[aria-current]").forEach(function(e){e.removeAttribute("aria-current")});
+  c.querySelector("#mEdit").classList.add("hid");
+  await art.publish("<!DOCTYPE html>\n"+c.outerHTML);m.textContent="تم النشر ✓ ستظهر الأسئلة الجديدة للطالبات عند فتح الرابط من جديد.";
+ }catch(e){m.textContent=(e&&e.code==="conflict")?"تغيّرت الصفحة أثناء النشر. أعيدي المحاولة بعد التحديث.":"تعذّر النشر."}
+}
+(async function(){try{if(!window.claude||!claude.use)return;var u=await claude.use("user");if(!u)return;var o=u.isOwner();if(o&&o.then)o=await o;if(o){OWNER=true;$("mEdit").classList.remove("hid");if((location.hash||"")==="#edit")show("edit")}}catch(e){}})();
+var SHEET_CSV="https://docs.google.com/spreadsheets/d/1JXptt5LRw5l_PTnEuRTIwHXK-dPpfYrTV6DjqDeRaEE/gviz/tq?tqx=out:csv&sheet=%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9";var GRADE="أول";
+function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);r.push(row);row=[];f=""}else f+=c}row.push(f);r.push(row);return r}
+function dg(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
+function fromSheet(){
+ if(!SHEET_CSV)return;
+ fetch(SHEET_CSV+(SHEET_CSV.indexOf("?")<0?"?":"&")+"_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  var M={"لغتي":"lang","الرياضيات":"math","العلوم":"sci"},got={lang:[],math:[],sci:[]};
+  csv(t).slice(1).forEach(function(c){
+   if(c.length<7)return;
+   var g=c[0].trim(),k=M[c[1].trim()],a=parseInt(dg(c[6]),10);
+   if(g.indexOf(GRADE)<0||!k||!c[2].trim()||!c[3].trim()||!c[4].trim()||!c[5].trim()||!(a>=1&&a<=3))return;
+   got[k].push({q:c[2].trim(),o:[c[3].trim(),c[4].trim(),c[5].trim()],a:a-1,e:(c[7]||"").trim()});
+  });
+  T.forEach(function(t){if(got[t.id].length)t.q=got[t.id]});
+  renderAll();
+ }).catch(function(){});
+}
+load();renderAll();show((location.hash||"").slice(1)||"home");
+fromSheet();
+})();
+</script>
+
+
+</body></html>
