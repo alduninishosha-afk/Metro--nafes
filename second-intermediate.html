@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مترو نافس | الصف الثاني المتوسط</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f8;--card:#fff;--ink:#1b2a4a;--muted:#7b8499;--line:#dde2ee;--soft:#eaeef8;--gold:#b9a26f;--cream:#faf7ef;--navy:#1b2a4a;--navy2:#2a4068;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#19233a;--ink:#e8ecf7;--muted:#9aa5bf;--line:#2b3753;--soft:#222f4b;--cream:#242a3a;--navy:#e8ecf7;color-scheme:dark}}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.8;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#16213e;z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(135deg,#16213e,#27406a);color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 18px rgba(10,20,50,.25)}
+header h1{margin:0;font-size:30px;line-height:1.3;font-weight:700}
+header small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.ctl{display:flex;align-items:center;gap:8px}
+.stu{display:flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.av{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:18px}
+.mb{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:12px;font-size:20px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:min(280px,82vw);background:var(--card);z-index:40;padding:calc(20px + env(safe-area-inset-top,0px)) 14px 20px;transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:-8px 0 30px rgba(0,0,0,.25);overflow-y:auto}
+#menu.on{transform:none;visibility:visible}
+html,body{overflow-x:hidden}
+#menu button{display:block;width:100%;text-align:start;font:inherit;background:none;border:0;color:var(--ink);padding:11px 12px;border-radius:12px;cursor:pointer}
+#menu button[aria-current="true"]{background:var(--soft);font-weight:700}
+#shade{position:fixed;inset:0;background:rgba(10,15,30,.45);z-index:35;display:none}
+#shade.on{display:block}
+main{max-width:720px;margin:auto;padding:20px 16px 20px}
+.view{display:none}.view.on{display:block}
+h2{font-size:26px;margin:26px 0 4px;line-height:1.4}
+h3{font-size:22px;margin:0 0 8px}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px;border-top:6px solid #44587f}
+.hero{background:linear-gradient(160deg,#16213e,#2d4570);color:#fff;border-radius:28px;padding:22px 18px;text-align:center;margin-top:6px}
+.hero h2{margin:0 0 4px;text-align:start}
+.hero p.l{text-align:start;opacity:.9}
+.hero svg{width:100%;max-width:420px;height:auto;margin-top:6px}
+.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.chips span{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px;border-top:5px solid #5d7096;min-height:128px}
+.stat.g{background:var(--cream);border-top-color:var(--gold)}
+.stat span{color:var(--muted);font-size:14.5px}
+.stat b{display:block;font-size:34px;line-height:1.5;margin-top:10px}
+.stat b small{font-size:18px;color:var(--muted);font-weight:500}
+.ic{width:70px;height:70px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:32px;margin-bottom:16px}
+.tc.sci{background:linear-gradient(180deg,var(--cream),var(--card));border-top-color:var(--gold)}
+.tc.sci .ic{background:#f1ecdd}
+.cnt{color:#44587f;font-weight:600;font-size:15px;margin:10px 0 14px}
+.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:600;background:var(--soft);color:var(--navy);border:0;border-radius:14px;padding:16px;cursor:pointer}
+.tc.sci .go{background:#f1ecdd;color:#7b6330}
+.map{position:relative;display:flex;justify-content:space-between;margin-top:14px;padding:26px 6px 14px}
+.map::before{content:"";position:absolute;top:50px;inset-inline:44px;height:8px;border-radius:8px;background:linear-gradient(90deg,#24385f,#5d7096,#8c86a8,#b9a26f)}
+.map div{position:relative;text-align:center;font-size:14px;width:20%}
+.map i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin:0 auto 10px;border:6px solid;background:var(--card);font-style:normal;font-weight:600;font-size:15px}
+.chip{display:inline-block;background:var(--soft);color:#44587f;border-radius:99px;padding:6px 18px;margin-bottom:18px}
+.step{border-inline-start:4px solid var(--gold);padding:6px 18px;margin:16px 0}
+.step b{display:block;font-size:18px}
+.lnk{font:inherit;font-size:20px;font-weight:600;color:var(--navy);background:none;border:0;padding:10px 4px;cursor:pointer}
+.bar{height:16px;background:var(--soft);border-radius:99px;overflow:hidden;margin:16px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 12px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 20px;background:#27406a;color:#fff;cursor:pointer;margin-inline-end:8px}
+.btn.alt{background:var(--soft);color:var(--navy)}
+.opt{display:block;width:100%;text-align:start;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;cursor:pointer}
+.opt.ok{background:#d9f2e4;border-color:#2f9a64;color:#0b3d24}
+.opt.no{background:#fbe1e1;border-color:#c25050;color:#5a1414}
+.fb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--cream);border-inline-start:4px solid var(--gold)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:150px;margin:14px 0 4px}
+.bars div{flex:1;text-align:center;font-size:12px;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--gold);border-radius:8px 8px 0 0;min-height:4px}
+.badge{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--soft);margin:4px 0 4px 6px}
+.badge.on{background:var(--gold);color:#2e2410;font-weight:700}
+.t{display:flex;align-items:center;gap:12px;padding:8px 0}
+.t .av{width:40px;height:40px;background:#27406a;color:#fff;font-size:16px}
+textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 12px}
+label{font-size:14px;color:var(--muted)}
+td{padding:6px 4px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>مترو نافس</h1><small>المتوسطة الأولى لتحفيظ القرآن الكريم · الصف الثاني المتوسط</small></div>
+  <div class="ctl">
+    <button class="stu" id="stu" aria-label="بطاقة الطالبة"><span class="av" id="av">ط</span><span>بطاقة الطالبة</span></button>
+    <button class="mb" id="mb" aria-label="القائمة">☰</button>
+  </div>
+</header>
+<div id="shade"></div>
+<aside id="menu" aria-label="القائمة">
+  <button data-v="parents">👨‍👩‍👧 بوابة أولياء الأمور</button>
+  <button data-v="card">🎫 اسم الطالبة وفصلها</button>
+  <button data-v="home">⌂ الرئيسية</button>
+  <button data-v="stations">◉ محطات التعلم</button>
+  <button data-v="challenge">⚡ محطة التحدي</button>
+  <button data-v="results">▥ نتائجي وقياس الأثر</button>
+  <button data-v="excellence">☆ محطة التميز</button>
+  <button data-v="analysis">📊 تحليل النتائج الشهرية</button>
+  <button data-v="schools">🏫 المشاركات والمدارس</button>
+  <button data-v="teachers">▧ مساحة المعلمات</button>
+</aside>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero">
+    <h2>أهلًا بكِ في مترو نافس 👋</h2>
+    <p class="l">رحلة تعلم صغيرة… تصنع أثرًا كبيرًا</p>
+    <svg viewBox="0 0 420 250" aria-hidden="true">
+      <g fill="none" stroke-width="12" stroke-linecap="round">
+        <path d="M40 190H120C170 190 170 120 205 105" stroke="#6ccdbb"></path>
+        <path d="M40 215H130C175 215 185 150 210 120" stroke="#f6cc64"></path>
+        <path d="M40 240H150C200 240 200 160 225 125" stroke="#a78bfa" transform="translate(0 -10)"></path>
+        <path d="M380 40H290C250 40 245 80 235 95" stroke="#6ccdbb"></path>
+        <path d="M380 65H285C255 65 250 95 238 105" stroke="#f6cc64"></path>
+        <path d="M380 90H280C258 90 252 105 242 112" stroke="#a78bfa"></path>
+      </g>
+      <g fill="#fff"><circle cx="75" cy="190" r="10"></circle><circle cx="95" cy="215" r="10"></circle><circle cx="110" cy="230" r="10"></circle><circle cx="335" cy="40" r="10"></circle><circle cx="325" cy="65" r="10"></circle><circle cx="318" cy="90" r="10"></circle></g>
+      <rect x="165" y="10" width="80" height="115" rx="26" fill="#e6eefb"></rect>
+      <rect x="177" y="22" width="56" height="42" rx="12" fill="#27467a"></rect>
+      <rect x="165" y="72" width="80" height="16" fill="#4f9ac8"></rect>
+      <circle cx="185" cy="104" r="7" fill="#f2c14e"></circle><circle cx="225" cy="104" r="7" fill="#f2c14e"></circle>
+    </svg>
+    <div class="chips"><span style="color:#6ccdbb">• لغتي</span><span style="color:#f6cc64">• الرياضيات</span><span style="color:#a78bfa">• العلوم</span></div>
+    <p style="margin:0">ثلاثة مسارات… وجهتنا التميز</p>
+  </div>
+  <div class="grid">
+    <div class="stat"><span>مسارات التعلم</span><b>٣ <small>مسارات</small></b></div>
+    <div class="stat g"><span>نقاط الإنجاز</span><b id="s-pts">0</b></div>
+    <div class="stat"><span>الرحلات المكتملة</span><b id="s-done">0</b></div>
+    <div class="stat"><span>متوسط نتائجك</span><b id="s-avg">0%</b></div>
+  </div>
+  <h2>اختاري مسار رحلتك</h2>
+  <p class="muted">كل إجابة فرصة جديدة للتعلّم والتقدم</p>
+  <div id="cards-home"></div>
+  <h2>خريطة مترو نافس</h2>
+  <div class="card" style="border-top-width:1px">
+    <div class="map">
+      <div><i style="border-color:#24385f">1</i>الانطلاق</div>
+      <div><i style="border-color:#5d7096">2</i>التعلم</div>
+      <div><i style="border-color:#8c86a8">3</i>التحدي</div>
+      <div><i style="border-color:#b9a26f">4</i>قياس الأثر</div>
+      <div><i style="border-color:#6b7a9c">5</i>التميز</div>
+    </div>
+  </div>
+  <div class="card">
+    <span class="chip">✦ رسالتنا</span>
+    <h3>نُنافس بثقة… ونصل بجدارة</h3>
+    <p class="muted">ابدئي بتدريب في المادة التي تختارينها، واقرئي تفسير كل إجابة، ثم اختبري تقدمك في محطة التحدي.</p>
+    <p class="muted" style="margin-top:12px">معًا نصنع الفرق، وبهذه المنصة، بإذن الله، نصنع التميز ونرتقي بمستوى طالباتنا نحو نتائج نفخر بها.</p>
+    <div class="step"><b>خطوة اليوم</b><span class="muted">أكملي رحلة واحدة، وسجّلي مهارة تريدين تحسينها.</span></div>
+    <button class="lnk" data-go="challenge">اختبري استعدادك ←</button>
+  </div>
+  <div class="card" style="border-top-width:1px">
+    <h3>تقدمك نحو التميز</h3>
+    <div class="bar"><i id="pbar"></i></div>
+    <p class="muted" id="ptxt" style="margin:0">0 من ٣ رحلات للحصول على شارة المثابرة</p>
+  </div>
+</section>
+
+<section class="view" id="v-stations"><h2 style="margin-top:6px">محطات التعلم</h2><p class="muted">اختاري مسارك وابدئي الرحلة.</p><div id="cards-st"></div></section>
+
+<section class="view" id="v-challenge">
+  <h2 style="margin-top:6px">محطة التحدي ⚡</h2>
+  <div class="card"><p>ستة أسئلة منوعة من المسارات الثلاثة. أفضل نتيجة لكِ: <b id="chbest">0</b> من 6.</p><button class="btn" id="chgo">ابدئي التحدي</button></div>
+</section>
+
+<section class="view" id="v-quiz">
+  <p class="muted" id="qmeta" style="margin-top:6px"></p>
+  <div class="bar" style="margin-top:6px"><i id="qbar"></i></div>
+  <div class="card" id="qcard"></div>
+</section>
+
+<section class="view" id="v-results">
+  <h2 style="margin-top:6px">نتائجي وقياس الأثر</h2>
+  <div class="card" id="rbox"></div>
+  <div class="card" style="border-top-width:1px"><h3>متابعة المعلمة</h3><p class="muted">أرسلي نتيجتك لمعلمتك لتتابع تقدمك.</p><button class="btn" id="sendbtn">إرسال نتيجتي للمعلمة</button><div id="sendbox" style="margin-top:12px"></div></div>
+</section>
+
+<section class="view" id="v-excellence"><h2 style="margin-top:6px">محطة التميز ☆</h2><div class="card" id="bbox"></div></section>
+
+<section class="view" id="v-analysis">
+  <h2 style="margin-top:6px">تحليل النتائج الشهرية 📊</h2>
+  <div class="card"><p class="muted">متوسط نتائجك في كل شهر على هذا المتصفح.</p><div class="bars" id="mbars"></div></div>
+</section>
+
+<section class="view" id="v-schools">
+  <h2 style="margin-top:6px">المشاركات والمدارس 🏫</h2>
+  <div class="card"><h3>المتوسطة الأولى لتحفيظ القرآن الكريم</h3><p class="muted" style="margin:0">مدرسة مشاركة في تدريبات مترو نافس للاستعداد لنافس.</p></div>
+</section>
+
+<section class="view" id="v-teachers">
+  <h2 style="margin-top:6px">مساحة المعلمات ▧</h2>
+  <div class="card" id="tbox"></div>
+</section>
+
+<section class="view" id="v-parents">
+  <h2 style="margin-top:6px">بوابة أولياء الأمور 👨‍👩‍👧</h2>
+  <div class="card" id="pbox"></div>
+</section>
+
+<section class="view" id="v-card">
+  <h2 style="margin-top:6px">اسم الطالبة وفصلها 🎫</h2>
+  <div class="card">
+    <label for="nm">اسم الطالبة</label><input id="nm" autocomplete="off">
+    <label for="cl">الفصل</label><input id="cl" autocomplete="off">
+    <button class="btn" id="save">حفظ</button><button class="btn alt" data-go="home">الرئيسية</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p style="margin:0">المتوسطة الأولى لتحفيظ القرآن الكريم</p>
+  <p style="margin:0">مديرة المدرسة: ريم العثيم · وكيلة الشؤون التعليمية: أحلام العتيبي</p>
+  <p style="margin:0">إعداد المعلمات: نوال الوادعي · منيرة الهويمل · عائشة الدنيني</p>
+  <p style="margin:0">تدريبات إثرائية غير رسمية للاستعداد لنافس · يُحفظ التقدم على هذا المتصفح</p>
+</footer>
+
+<script>
+(function(){
+function P(s){var a=s.split("|");return{q:a[0],o:[a[1],a[2],a[3]],a:+a[4],e:a[5]}}
+var T=[
+{id:"lang",n:"محطة لغتي",sub:"الفهم القرائي والاستدلال",d:"اقرئي بوعي، استدلي بالنص، واكتشفي جمال اللغة.",ic:"ض",q:[
+"«كان» في «كان الجوُّ جميلًا» من:|إن وأخواتها|كان وأخواتها|حروف الجر|1|ترفع المبتدأ اسمًا لها وتنصب الخبر.",
+"اسم «إنّ» في «إنَّ العلمَ نورٌ»:|العلمَ|نورٌ|إنَّ|0|إنّ تنصب المبتدأ اسمًا لها وترفع الخبر.",
+"الحال في «جاءت الطالبةُ مسرعةً»:|الطالبةُ|جاءت|مسرعةً|2|الحال يبيّن هيئة صاحبه وقت الفعل.",
+"نائب الفاعل في «كُتب الدرسُ»:|كُتب|الدرسُ|لا يوجد|1|نائب الفاعل يحلّ محل الفاعل المحذوف.",
+"أداة التشبيه في «العلمُ كالنور»:|الكاف|العلم|النور|0|الكاف أداة تشبيه.",
+"مثنى «طالب» في حالة الرفع:|طالبين|طالبان|طالبون|1|يُرفع المثنى بالألف.",
+"جمع «مسلم» جمع مذكر سالمًا في حالة الرفع:|مسلمين|مسلمات|مسلمون|2|يُرفع جمع المذكر السالم بالواو.",
+"اسم الفاعل من «درس»:|دارس|مدروس|يدرس|0|اسم الفاعل على وزن فاعل.",
+"تُكتب الهمزة في «مسؤول» على:|ألف|ياء|واو|2|الضمة أقوى من السكون قبلها فتُكتب على واو.",
+"ضد «الصدق»:|الأمانة|الكذب|الوفاء|1|الصدق ضده الكذب.",
+"خبر «كان» في «كان الطالبُ مجتهدًا»:|مجتهدًا|الطالبُ|كان|0|خبر كان منصوب.",
+"المفعول به في «قرأتُ كتابًا»:|قرأتُ|كتابًا|التاء|1|وقع عليه فعل القراءة.",
+"«ليتَ» من:|كان وأخواتها|حروف العطف|إن وأخواتها|2|ليت تنصب المبتدأ وترفع الخبر.",
+"التشبيه هو:|حذف الفاعل|استعمال حرف الجر|مشاركة شيء لآخر في صفة بأداة|2|مثل: الطالبة كالنجم في تألقها.",
+"جمع «معلمة» جمع مؤنث سالمًا:|معلمات|معلمون|معالم|0|يُجمع بزيادة ألف وتاء.",
+"الظرف في «جلستُ أمامَ المعلمة»:|جلستُ|أمامَ|المعلمة|1|«أمام» ظرف مكان.",
+"المضاف إليه في «كتابُ الطالبِ»:|كتابُ|لا يوجد|الطالبِ|2|المضاف إليه مجرور.",
+"ينتهي المثنى في حالتي النصب والجر بـ:|واو ونون|ألف ونون|ياء ونون|2|مثل: طالبَيْنِ.",
+"حرف العطف الذي يفيد الترتيب والتعقيب:|الفاء|أو|لكن|0|«الفاء» تفيد ترتيب الحدثين وتتابعهما.",
+"فعل الأمر المبني على السكون:|اكتبوا|اكتبْ|اكتبي|1|فعل الأمر مع المفرد المذكر يُبنى على السكون."
+]},
+{id:"math",n:"محطة الرياضيات",sub:"الأعداد والجبر والهندسة",d:"حلّلي المعطيات، اختاري استراتيجيتك، وصلي إلى الحل.",ic:"Σ",q:[
+"ناتج 2³ × 2²:|2⁶|4⁵|2⁵|2|عند ضرب قوى لها الأساس نفسه نجمع الأسس.",
+"حل المعادلة 3س − 4 = 11:|س = 5|س = 3|س = 7|0|3س = 15 ومنها س = 5.",
+"ميل المستقيم المار بالنقطتين (0، 1) و(2، 5):|4|2|1/2|1|الميل = التغير في ص ÷ التغير في س = 4 ÷ 2 = 2.",
+"قيمة (−3)²:|−9|6|9|2|مربع أي عدد سالب موجب.",
+"حل المتباينة س + 3 > 7:|س < 4|س > 4|س > 10|1|نطرح 3 من الطرفين.",
+"أي الأعداد التالية نسبي؟|3/4|√2|π|0|العدد النسبي يمكن كتابته على صورة كسر.",
+"مساحة دائرة نصف قطرها 7 (π ≈ 22/7):|44|154|49|1|المساحة = π × نق² = 22/7 × 49 = 154.",
+"الوسيط للأعداد 3، 5، 9:|3|9|5|2|الوسيط هو العدد الأوسط بعد الترتيب.",
+"حجم متوازي مستطيلات أبعاده 2 و3 و4:|24|9|12|0|الحجم = الطول × العرض × الارتفاع = 24.",
+"ناتج 5 ÷ ½:|2.5|10|1/10|1|القسمة على ½ تعني الضرب في 2.",
+"قيمة 5⁰:|0|5|1|2|أي عدد غير الصفر أسّه صفر يساوي 1.",
+"حل المعادلة 5س + 3 = 28:|س = 5|س = 6|س = 4|0|5س = 25 ومنها س = 5.",
+"الجذر التربيعي لـ 49:|6|7|9|1|7 × 7 = 49.",
+"ناتج (−2)³:|8|−6|−8|2|(−2) × (−2) × (−2) = −8.",
+"ميل المستقيم الأفقي:|0|1|غير معرّف|0|لا يوجد تغير في ص فالميل صفر.",
+"محيط دائرة نصف قطرها 7 (π ≈ 22/7):|154|44|49|1|المحيط = 2 × 22/7 × 7 = 44.",
+"مجموع زوايا الشكل الرباعي:|180°|270°|360°|2|مجموع زوايا الرباعي 360°.",
+"الوتر في مثلث قائم ضلعاه 6 و8:|10|14|12|0|36 + 64 = 100 والجذر 10.",
+"المنوال للأعداد 2 و3 و3 و5:|2|5|3|2|المنوال هو القيمة الأكثر تكرارًا.",
+"العدد 3000 بالصيغة العلمية:|30 × 10²|3 × 10³|0.3 × 10⁴|1|الصيغة العلمية: عدد بين 1 و10 × قوة للعشرة."
+]},
+{id:"sci",n:"محطة العلوم",sub:"الاستقصاء والتفسير العلمي",d:"لاحظي الظواهر، اختبري الفرضيات، وفسّري الأدلة.",ic:"🧪",q:[
+"الجهاز المسؤول عن هضم الطعام:|الدوراني|العصبي|الهضمي|2|يحوّل الطعام إلى مواد يمتصها الجسم.",
+"أكبر عضو في جسم الإنسان:|الجلد|الكبد|القلب|0|الجلد يغطي الجسم كله.",
+"الرمز الكيميائي للأكسجين:|C|O|H|1|O هو رمز الأكسجين.",
+"المركب الذي صيغته H₂O:|الملح|ثاني أكسيد الكربون|الماء|2|جزيء الماء من ذرتي هيدروجين وذرة أكسجين.",
+"قانون نيوتن الأول يُعرف بقانون:|القصور الذاتي|الجاذبية|الفعل ورد الفعل|0|الجسم يبقى على حاله ما لم تؤثر فيه قوة.",
+"الطاقة المخزنة في جسم مرفوع عن الأرض:|الحركية|طاقة الوضع|الحرارية|1|تعتمد على الكتلة والارتفاع.",
+"السرعة المتوسطة = المسافة ÷|القوة|الكتلة|الزمن|2|السرعة = المسافة ÷ الزمن.",
+"أي مما يلي تغيّر كيميائي؟|صدأ الحديد|ذوبان الجليد|تقطيع الورق|0|الصدأ يكوّن مادة جديدة.",
+"الغاز الذي تمتصه النباتات في البناء الضوئي:|الأكسجين|ثاني أكسيد الكربون|النيتروجين|1|يدخل مع الماء والضوء في صنع الغذاء.",
+"الأوعية التي تحمل الدم بعيدًا عن القلب:|الأوردة|الشعيرات الدموية|الشرايين|2|الشرايين تنقل الدم من القلب إلى الجسم.",
+"وحدة قياس الشغل:|النيوتن|الواط|الجول|2|الشغل يُقاس بالجول.",
+"وحدة قياس القدرة:|الواط|الجول|الأمبير|0|القدرة تُقاس بالواط.",
+"الدارة الكهربائية المغلقة:|توقف التيار|يمر فيها التيار|تفصل البطارية|1|الدارة المغلقة مسار كامل للتيار.",
+"الخلية التي تنقل الرسائل العصبية:|العصبون|الخلية الجلدية|كرة الدم الحمراء|0|العصبون وحدة الجهاز العصبي.",
+"العنصر الذي رمزه Na:|النيتروجين|الصوديوم|النيون|1|Na رمز الصوديوم.",
+"الرقم الهيدروجيني لمحلول حمضي:|يساوي 7|أكبر من 7|أقل من 7|2|الحمض pH أقل من 7.",
+"تنتقل الحرارة عبر المواد الصلبة بـ:|التوصيل|الحمل|الإشعاع|0|التوصيل بتلامس الجسيمات.",
+"توجد طبقة الأوزون في:|التروبوسفير|الستراتوسفير|الثرموسفير|1|الأوزون يحجب الأشعة فوق البنفسجية.",
+"ما يحمل الأكسجين في الدم:|البلازما|الصفائح الدموية|خلايا الدم الحمراء|2|الهيموجلوبين يرتبط بالأكسجين.",
+"المغناطيس يجذب:|الحديد|الخشب|الزجاج|0|الحديد من المواد المغناطيسية."
+]}
+];
+T.forEach(function(t){t.q=t.q.map(P)});
+var TEACHERS=["نوال الوادعي","منيرة الهويمل","عائشة الدنيني"];
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var VIEWS=["home","stations","challenge","quiz","results","excellence","analysis","schools","teachers","parents","card"];
+var S={name:"",cls:"",tr:{},ch:0,pts:0,hist:[]},Q=null;
+function $(i){return document.getElementById(i)}
+function load(){try{var r=localStorage.getItem("metro-g2");if(r){var o=JSON.parse(r);if(o&&typeof o==="object")S=Object.assign(S,o)}}catch(e){}}
+function save(){try{localStorage.setItem("metro-g2",JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function doneN(){return T.filter(function(t){return S.tr[t.id]&&S.tr[t.id].done}).length}
+function avg(){var d=T.filter(function(t){return S.tr[t.id]&&S.tr[t.id].done});if(!d.length)return 0;return Math.round(d.reduce(function(s,t){return s+Math.min(1,S.tr[t.id].best/t.q.length)*100},0)/d.length)}
+
+function show(v){
+ if(VIEWS.indexOf(v)<0||(v==="quiz"&&!Q))v="home";
+ VIEWS.forEach(function(n){$("v-"+n).classList.toggle("on",n===v)});
+ document.querySelectorAll("#menu button").forEach(function(b){b.setAttribute("aria-current",b.dataset.v===v?"true":"false")});
+ try{if(location.hash!=="#"+v)location.hash=v}catch(e){}
+ closeMenu();window.scrollTo(0,0);
+}
+function openMenu(){$("menu").classList.add("on");$("shade").classList.add("on")}
+function closeMenu(){$("menu").classList.remove("on");$("shade").classList.remove("on")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+function cards(){
+ return T.map(function(t){
+  return '<div class="card tc '+t.id+'" style="border-top-color:'+(t.id==="sci"?"":(t.id==="lang"?"#44587f":"#5d6b9a"))+'"><div class="ic">'+t.ic+'</div><h3>'+t.n+'</h3><p class="muted">'+t.sub+'</p><p class="muted">'+t.d+'</p><div class="cnt">'+t.q.length+' أسئلة تفاعلية</div><button class="go" data-t="'+t.id+'">ابدئي الرحلة ←</button></div>';
+ }).join("");
+}
+function bind(root){root.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){start(b.dataset.t)}})}
+
+function start(id){
+ var list;
+ if(id==="mix"){list=[];T.forEach(function(t){list=list.concat(shuf(t.q).slice(0,2))});list=shuf(list)}
+ else list=T.filter(function(t){return t.id===id})[0].q;
+ Q={id:id,list:list,i:0,sc:0,ans:null};
+ renderQ();show("quiz");
+}
+function renderQ(){
+ var q=Q.list[Q.i],n=Q.list.length,name=Q.id==="mix"?"محطة التحدي":T.filter(function(t){return t.id===Q.id})[0].n;
+ $("qmeta").textContent=name+" · سؤال "+(Q.i+1)+" من "+n;
+ $("qbar").style.width=(Q.i/n*100)+"%";
+ var h="<h3>"+esc(q.q)+"</h3>";
+ q.o.forEach(function(o,j){
+  var c="opt";
+  if(Q.ans!==null){if(j===q.a)c+=" ok";else if(j===Q.ans)c+=" no"}
+  h+='<button class="'+c+'" data-o="'+j+'">'+esc(o)+"</button>";
+ });
+ if(Q.ans!==null){
+  h+='<div class="fb"><b>'+(Q.ans===q.a?"إجابة صحيحة 🌟":"الإجابة الصحيحة: "+esc(q.o[q.a]))+"</b>"+(q.e?'<br><span class="muted">'+esc(q.e)+"</span>":"")+'</div><div style="margin-top:14px"><button class="btn" id="nx">'+(Q.i+1<n?"السؤال التالي":"عرض النتيجة")+"</button></div>";
+ }
+ $("qcard").innerHTML=h;
+ $("qcard").querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){
+  if(Q.ans!==null)return;Q.ans=+b.dataset.o;if(Q.ans===q.a)Q.sc++;renderQ();
+ }});
+ if($("nx"))$("nx").onclick=function(){if(Q.i+1<n){Q.i++;Q.ans=null;renderQ()}else finish()};
+}
+function finish(){
+ var n=Q.list.length,pct=Math.round(Q.sc/n*100);
+ if(Q.id==="mix"){S.ch=Math.max(S.ch,Q.sc)}
+ else{var r=S.tr[Q.id]||{best:0};r.best=Math.max(r.best,Q.sc);r.done=true;S.tr[Q.id]=r}
+ S.pts+=Q.sc*10;S.hist.push({m:new Date().getMonth(),p:pct});save();renderAll();
+ $("qbar").style.width="100%";
+ $("qcard").innerHTML='<h3>أحسنتِ! 🎉</h3><p>نتيجتك: <b>'+Q.sc+"</b> من "+n+" ("+pct+'%)</p><p class="muted">حصلتِ على '+(Q.sc*10)+' نقطة إنجاز.</p><button class="btn" id="again">إعادة المحاولة</button><button class="btn alt" id="hm">الرئيسية</button>';
+ var id=Q.id;$("again").onclick=function(){start(id)};$("hm").onclick=function(){show("home")};
+}
+
+function renderAll(){
+ $("cards-home").innerHTML=cards();$("cards-st").innerHTML=cards();bind($("cards-home"));bind($("cards-st"));
+ $("s-pts").textContent=S.pts;$("s-done").textContent=doneN();$("s-avg").textContent=avg()+"%";
+ var d=doneN();$("pbar").style.width=Math.min(100,d/3*100)+"%";
+ $("ptxt").textContent=d+" من ٣ رحلات للحصول على شارة المثابرة";
+ $("chbest").textContent=S.ch;
+ $("av").textContent=S.name?S.name.charAt(0):"ط";
+ $("nm").value=S.name;$("cl").value=S.cls;
+ var who=S.name?"الطالبة: "+esc(S.name)+(S.cls?" · "+esc(S.cls):""):"أضيفي اسمك وفصلك من بطاقة الطالبة.";
+ var rows=T.map(function(t){var r=S.tr[t.id];return "<tr><td>"+t.n+"</td><td>"+(r&&r.done?Math.round(Math.min(1,r.best/t.q.length)*100)+"%":"—")+"</td></tr>"}).join("");
+ var tbl='<table style="width:100%;border-collapse:collapse;margin-top:8px"><tbody>'+rows+"<tr><td>محطة التحدي</td><td>"+(S.ch?Math.round(S.ch/6*100)+"%":"—")+"</td></tr></tbody></table>";
+ $("rbox").innerHTML='<p class="muted">'+who+"</p><p>الرحلات المكتملة: <b>"+doneN()+"</b> · نقاط الإنجاز: <b>"+S.pts+"</b> · المتوسط: <b>"+avg()+"%</b></p>"+tbl;
+ $("pbox").innerHTML='<p class="muted">'+who+"</p><p>تتابع ابنتكم تقدمها في ثلاثة مسارات: لغتي والرياضيات والعلوم.</p><p>الرحلات المكتملة: <b>"+doneN()+"</b> من ٣ · متوسط النتائج: <b>"+avg()+"%</b></p>";
+ var B=[["بداية الرحلة",doneN()>=1],["شارة المثابرة",doneN()>=3],["بطلة التحدي",S.ch>=5],["١٠٠ نقطة إنجاز",S.pts>=100]];
+ $("bbox").innerHTML=B.map(function(b){return '<span class="badge'+(b[1]?" on":"")+'">'+(b[1]?"★ ":"☆ ")+b[0]+"</span>"}).join("");
+ var sums={},cn={};S.hist.forEach(function(h){sums[h.m]=(sums[h.m]||0)+h.p;cn[h.m]=(cn[h.m]||0)+1});
+ var cur=new Date().getMonth(),bh="";
+ for(var k=5;k>=0;k--){var m=(cur-k+12)%12,v=cn[m]?Math.round(sums[m]/cn[m]):0;bh+='<div><span>'+(v?v+"%":"")+'</span><i style="height:'+Math.max(v,3)+'%"></i>'+MONTHS[m]+"</div>"}
+ $("mbars").innerHTML=bh;
+}
+
+$("tbox").innerHTML=TEACHERS.map(function(t){return '<div class="t"><span class="av">'+t.charAt(0)+"</span><b>"+t+"</b></div>"}).join("");
+document.querySelectorAll("#menu button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+$("mb").onclick=openMenu;$("shade").onclick=closeMenu;$("stu").onclick=function(){show("card")};
+$("chgo").onclick=function(){start("mix")};
+$("save").onclick=function(){S.name=$("nm").value.trim();S.cls=$("cl").value.trim();save();renderAll();show("home")};
+window.addEventListener("hashchange",function(){show((location.hash||"").slice(1))});
+
+function sendText(){
+ var L=["نتيجتي في مترو نافس – الثاني المتوسط","الاسم: "+(S.name||"—"),"الفصل: "+(S.cls||"—")];
+ T.forEach(function(t){var r=S.tr[t.id];L.push(t.n+": "+(r&&r.done?r.best+" من "+t.q.length:"لم تُنجز"))});
+ L.push("التحدي: "+(S.ch?S.ch+" من 6":"لم يُنجز"));L.push("نقاط الإنجاز: "+S.pts);
+ return L.join("\n");
+}
+$("sendbtn").onclick=function(){
+ var tx=sendText();
+ $("sendbox").innerHTML='<textarea id="stx" rows="7" readonly></textarea><button class="btn" id="cp">نسخ</button><button class="btn alt" id="sh">مشاركة</button><a class="btn alt" id="wa" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">واتساب</a><p class="muted" id="smsg"></p>';
+ $("stx").value=tx;$("wa").href="https://wa.me/?text="+encodeURIComponent(tx);
+ $("cp").onclick=function(){
+  var el=$("stx"),m=$("smsg");el.select();
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(function(){m.textContent="تم النسخ ✓ الصقيها في رسالة لمعلمتك."},function(){m.textContent="حدّدي النص وانسخيه يدويًا."});return}}catch(e){}
+  try{document.execCommand("copy");m.textContent="تم النسخ ✓ الصقيها في رسالة لمعلمتك."}catch(e){m.textContent="حدّدي النص وانسخيه يدويًا."}
+ };
+ $("sh").onclick=function(){var fb=function(){$("cp").onclick()};try{if(navigator.share){navigator.share({text:tx}).catch(function(e){if(!e||e.name!=="AbortError")fb()})}else fb()}catch(e){fb()}};
+};
+
+/* الأسئلة تُقرأ من جدول Google الخاص بالصف الثاني المتوسط */
+var SHEET_CSV="https://docs.google.com/spreadsheets/d/1SXlNfL0u-O2DSk5gNs3dOKbFBCQDlTYdv5po-eKaryk/gviz/tq?tqx=out:csv&sheet=%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9";
+function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);r.push(row);row=[];f=""}else f+=c}row.push(f);r.push(row);return r}
+function dg(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
+function fromSheet(){
+ fetch(SHEET_CSV+"&_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  var M={"لغتي":"lang","الرياضيات":"math","العلوم":"sci"},got={lang:[],math:[],sci:[]};
+  csv(t).slice(1).forEach(function(c){
+   if(c.length<7)return;
+   var k=M[(c[1]||"").trim()],a=parseInt(dg(c[6]),10);
+   if(!k||!c[2].trim()||!c[3].trim()||!c[4].trim()||!c[5].trim()||!(a>=1&&a<=3))return;
+   got[k].push({q:c[2].trim(),o:[c[3].trim(),c[4].trim(),c[5].trim()],a:a-1,e:(c[7]||"").trim()});
+  });
+  T.forEach(function(t){if(got[t.id].length)t.q=got[t.id]});
+  if(!Q)renderAll();
+ }).catch(function(){});
+}
+load();renderAll();show((location.hash||"").slice(1)||"home");
+fromSheet();
+})();
+</script>
+</body></html>
