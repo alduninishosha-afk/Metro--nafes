@@ -207,6 +207,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}
   <div class="card">
     <label for="nm">اسم الطالبة</label><input id="nm" autocomplete="off">
     <label for="cl">الفصل</label><input id="cl" autocomplete="off">
+    <p class="muted" id="cmsg" style="color:#c25050;margin:0 0 10px"></p>
     <button class="btn" id="save">حفظ</button><button class="btn alt" data-go="home">الرئيسية</button>
   </div>
 </section>
@@ -216,7 +217,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}
   <p style="margin:0">المتوسطة الأولى لتحفيظ القرآن الكريم</p>
   <p style="margin:0">مديرة المدرسة: ريم العثيم · وكيلة الشؤون التعليمية: أحلام العتيبي</p>
   <p style="margin:0">إعداد المعلمات: نوال الوادعي · منيرة الهويمل · عائشة الدنيني</p>
-  <p style="margin:0">تدريبات إثرائية غير رسمية للاستعداد لنافس · يُحفظ التقدم على هذا المتصفح</p>
+  <p style="margin:0">تدريبات إثرائية غير رسمية للاستعداد لنافس · تصل نتائج الطالبات إلى المعلمات</p>
 </footer>
 
 <script>
@@ -294,7 +295,14 @@ T.forEach(function(t){t.q=t.q.map(P)});
 var TEACHERS=["نوال الوادعي","منيرة الهويمل","عائشة الدنيني"];
 var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var VIEWS=["home","stations","challenge","quiz","results","excellence","analysis","schools","teachers","parents","card"];
-var S={name:"",cls:"",tr:{},ch:0,pts:0,hist:[]},Q=null;
+var S={name:"",cls:"",tr:{},ch:0,pts:0,hist:[]},Q=null,PEND=null;
+/* رابط جدول النتائج (Apps Script) */
+var LOG_URL="https://script.google.com/macros/s/AKfycbyNkwOyJgmIEEq8c_mkZ3hu-Gu7EBIKIuSdEUSuhzFJVUpCx1i5kd7y_yW8aJ5MUBe34Q/exec";
+function stName(id){if(id==="mix")return "محطة التحدي";var t=T.filter(function(x){return x.id===id})[0];return t?t.n:""}
+function logEv(ev,st,sc,tot){
+ if(!S.name)return;
+ try{fetch(LOG_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:S.name,class:S.cls,grade:"الثاني المتوسط",station:st||"",event:ev,score:(sc===undefined?"":sc),total:(tot===undefined?"":tot)})}).catch(function(){})}catch(e){}
+}
 function $(i){return document.getElementById(i)}
 function load(){try{var r=localStorage.getItem("metro-g2");if(r){var o=JSON.parse(r);if(o&&typeof o==="object")S=Object.assign(S,o)}}catch(e){}}
 function save(){try{localStorage.setItem("metro-g2",JSON.stringify(S))}catch(e){}}
@@ -321,10 +329,12 @@ function cards(){
 function bind(root){root.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){start(b.dataset.t)}})}
 
 function start(id){
+ if(!S.name||!S.cls){PEND=id;show("card");$("cmsg").textContent="اكتبي اسمك وفصلك أولًا عشان توصل نتيجتك لمعلمتك.";return}
  var list;
  if(id==="mix"){list=[];T.forEach(function(t){list=list.concat(shuf(t.q).slice(0,2))});list=shuf(list)}
  else list=T.filter(function(t){return t.id===id})[0].q;
  Q={id:id,list:list,i:0,sc:0,ans:null};
+ logEv("بدء",stName(id));
  renderQ();show("quiz");
 }
 function renderQ(){
@@ -351,6 +361,7 @@ function finish(){
  if(Q.id==="mix"){S.ch=Math.max(S.ch,Q.sc)}
  else{var r=S.tr[Q.id]||{best:0};r.best=Math.max(r.best,Q.sc);r.done=true;S.tr[Q.id]=r}
  S.pts+=Q.sc*10;S.hist.push({m:new Date().getMonth(),p:pct});save();renderAll();
+ logEv("إنهاء",stName(Q.id),Q.sc,n);
  $("qbar").style.width="100%";
  $("qcard").innerHTML='<h3>أحسنتِ! 🎉</h3><p>نتيجتك: <b>'+Q.sc+"</b> من "+n+" ("+pct+'%)</p><p class="muted">حصلتِ على '+(Q.sc*10)+' نقطة إنجاز.</p><button class="btn" id="again">إعادة المحاولة</button><button class="btn alt" id="hm">الرئيسية</button>';
  var id=Q.id;$("again").onclick=function(){start(id)};$("hm").onclick=function(){show("home")};
@@ -382,7 +393,13 @@ document.querySelectorAll("#menu button").forEach(function(b){b.onclick=function
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
 $("mb").onclick=openMenu;$("shade").onclick=closeMenu;$("stu").onclick=function(){show("card")};
 $("chgo").onclick=function(){start("mix")};
-$("save").onclick=function(){S.name=$("nm").value.trim();S.cls=$("cl").value.trim();save();renderAll();show("home")};
+$("save").onclick=function(){
+ var nm=$("nm").value.trim(),cl=$("cl").value.trim();
+ if(!nm||!cl){$("cmsg").textContent="الرجاء كتابة الاسم والفصل.";return}
+ var first=!S.name;S.name=nm;S.cls=cl;save();renderAll();$("cmsg").textContent="";
+ if(first)logEv("دخول","");
+ if(PEND){var p=PEND;PEND=null;start(p)}else show("home");
+};
 window.addEventListener("hashchange",function(){show((location.hash||"").slice(1))});
 
 function sendText(){
@@ -421,6 +438,7 @@ function fromSheet(){
  }).catch(function(){});
 }
 load();renderAll();show((location.hash||"").slice(1)||"home");
+try{if(S.name&&!sessionStorage.getItem("metro-g2-in")){sessionStorage.setItem("metro-g2-in","1");logEv("دخول","")}}catch(e){}
 fromSheet();
 })();
 </script>
